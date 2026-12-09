@@ -40,11 +40,11 @@ fn main() -> Result<(),Box<dyn Error>> {
             "WhoThe" => {
                 runinstance(commands.get(inc + 1).expect("MissingPathArgument")).expect("ErrorInSecondaryScript");
                 inc += 1;
-            },
+            }, // run another script to completion before contiuing. The next command is passed as the file path for the secondary script, and skipped to avoid errors. the secondary script pulls from the same inputs.balls file, starting from the first input. This command cannot be used in secondary scripts.
             "HellIs" => {
                 let time = time::Duration::from_secs(data.try_into().unwrap());
                 thread::sleep(time);
-            },
+            }, // create a delay of x seconds, where x is data's current value.
             _ => println!("Stupid programmer didn't make functional code")
             }
         inc += 1;
@@ -91,7 +91,7 @@ fn runinstance(script_path: &str) -> Result<(),Box<dyn Error>> {
             "HellIs" => {
                 let time = time::Duration::from_secs(data0.try_into().unwrap());
                 thread::sleep(time);
-            },
+            }, // create a delay of x seconds, where x is data's current value.
             _ => println!("Stupid programmer didn't make functional code")
             }
         inc0 += 1;
