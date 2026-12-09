@@ -1,5 +1,7 @@
 use std::fs;
 use std::io;
+use std::time;
+use std::thread;
 use std::error::Error;
 
 fn main() -> Result<(),Box<dyn Error>> {
@@ -35,10 +37,14 @@ fn main() -> Result<(),Box<dyn Error>> {
                 }
             }, // skip next line if odd
             "Balls" => data = data.pow(2), // square (data)
-            "WhoTheHellIs" => {
+            "WhoThe" => {
                 runinstance(commands.get(inc + 1).expect("MissingPathArgument")).expect("ErrorInSecondaryScript");
                 inc += 1;
-            }
+            },
+            "HellIs" => {
+                let time = time::Duration::from_secs(data.try_into().unwrap());
+                thread::sleep(time);
+            },
             _ => println!("Stupid programmer didn't make functional code")
             }
         inc += 1;
@@ -82,6 +88,10 @@ fn runinstance(script_path: &str) -> Result<(),Box<dyn Error>> {
                 }
             }, // skip next line if odd
             "Balls" => data0 = data0.pow(2), // square (data)
+            "HellIs" => {
+                let time = time::Duration::from_secs(data0.try_into().unwrap());
+                thread::sleep(time);
+            },
             _ => println!("Stupid programmer didn't make functional code")
             }
         inc0 += 1;
