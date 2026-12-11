@@ -7,5 +7,6 @@ Died -> output
 Of -> next line is skipped as a comment
 Ligma -> if the cell is odd, skip the next line
 Balls -> square the data
-WhoThe -> followed by path to .ligma script to be run
+Who -> followed by path to .ligma script to be run
 HellIs -> wait data seconds
+The -> reset data
